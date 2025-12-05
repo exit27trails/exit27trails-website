@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Volunteer - Trail Maintenance Coalition{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h2 class="mb-0">Log Volunteer Hours</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Thank you for volunteering! Please log your hours below.</p>
+                
+                <form method="POST" action="{{ url_for('main.volunteer') }}">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.volunteer_name.label(class="form-label") }}
+                            {{ form.volunteer_name(class="form-control") }}
+                            {% if form.volunteer_name.errors %}
+                                <div class="text-danger small">{{ form.volunteer_name.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control") }}
+                            {% if form.email.errors %}
+                                <div class="text-danger small">{{ form.email.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.hours.label(class="form-label") }}
+                            {{ form.hours(class="form-control", step="0.1", min="0.1") }}
+                            {% if form.hours.errors %}
+                                <div class="text-danger small">{{ form.hours.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            {{ form.date_worked.label(class="form-label") }}
+                            {{ form.date_worked(class="form-control") }}
+                            {% if form.date_worked.errors %}
+                                <div class="text-danger small">{{ form.date_worked.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows="4", placeholder="Describe the work you did (e.g., cleared fallen branches, repaired trail markers, etc.)") }}
+                        {% if form.description.errors %}
+                            <div class="text-danger small">{{ form.description.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    {{ form.submit(class="btn btn-success btn-lg w-100") }}
+                </form>
+                
+                <div class="mt-4">
+                    <h4>Why Volunteer?</h4>
+                    <ul>
+                        <li>Help preserve and maintain our beautiful trail systems</li>
+                        <li>Make a positive impact on your community</li>
+                        <li>Get exercise while doing good</li>
+                        <li>Meet like-minded outdoor enthusiasts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

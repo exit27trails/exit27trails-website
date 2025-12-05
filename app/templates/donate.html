@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Make a Donation - Trail Maintenance Coalition{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Make a Donation</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Your donation helps us maintain and preserve our trails. Thank you for your support!</p>
+                
+                <form method="POST" action="{{ url_for('main.donate') }}">
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Donation Amount ($)</label>
+                        <input type="number" class="form-control" id="amount" name="amount" 
+                               step="0.01" min="1" required placeholder="Enter amount">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="donor_name" class="form-label">Your Name (Optional)</label>
+                        <input type="text" class="form-control" id="donor_name" name="donor_name" 
+                               placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email (Optional)</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               placeholder="Enter your email">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Proceed to Payment</button>
+                </form>
+                
+                <p class="text-muted mt-3 small">
+                    <strong>Secure Payment:</strong> Payments are processed securely through Stripe. 
+                    We never store your payment information.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

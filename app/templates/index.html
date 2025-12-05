@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Trail Maintenance Coalition{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-primary text-white text-center py-5 mb-5 rounded">
+    <div class="container">
+        <h1 class="display-4 mb-3">Trail Maintenance Coalition</h1>
+        <p class="lead mb-4">Preserving and maintaining our trails for future generations</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('main.donate') }}" class="btn btn-light btn-lg">Make a Donation</a>
+            <a href="{{ url_for('main.volunteer') }}" class="btn btn-outline-light btn-lg">Volunteer</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2 class="text-primary">${{ "%.2f"|format(stats.total_donations) }}</h2>
+                <p class="card-text">Total Donations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2 class="text-success">{{ "%.1f"|format(stats.total_hours) }}</h2>
+                <p class="card-text">Volunteer Hours</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2 class="text-info">{{ stats.total_volunteers }}</h2>
+                <p class="card-text">Active Volunteers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2 class="text-warning">{{ stats.open_issues }}</h2>
+                <p class="card-text">Open Issues</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="card-title">Our Mission</h3>
+                <p class="card-text">
+                    The Trail Maintenance Coalition is dedicated to preserving and maintaining 
+                    our community's trail systems. We work tirelessly to ensure that our trails 
+                    remain safe, accessible, and beautiful for hikers, bikers, and nature 
+                    enthusiasts of all ages.
+                </p>
+                <p class="card-text">
+                    Through volunteer efforts and community support, we maintain trail conditions, 
+                    address safety issues, and preserve the natural beauty of our outdoor spaces.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="card-title">How You Can Help</h3>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <strong>Donate:</strong> Your financial contributions help us purchase 
+                        tools, materials, and equipment needed for trail maintenance.
+                    </li>
+                    <li class="mb-3">
+                        <strong>Volunteer:</strong> Join us in maintaining trails by logging 
+                        your volunteer hours. Every hour counts!
+                    </li>
+                    <li class="mb-3">
+                        <strong>Report Issues:</strong> Help us identify problems on the trails 
+                        by reporting issues you encounter during your hikes.
+                    </li>
+                    <li>
+                        <strong>Spread the Word:</strong> Share our mission with friends and 
+                        family who love the outdoors.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

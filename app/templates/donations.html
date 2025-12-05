@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Donations & Volunteers - Trail Maintenance Coalition{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Donations & Volunteers</h1>
+    <a href="{{ url_for('main.donate') }}" class="btn btn-primary">Make a Donation</a>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Total Donations</h3>
+            </div>
+            <div class="card-body">
+                <h2 class="text-primary">${{ "%.2f"|format(total_donations) }}</h2>
+                <p class="text-muted">Thank you to all our generous donors!</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">Total Volunteer Hours</h3>
+            </div>
+            <div class="card-body">
+                <h2 class="text-success">{{ "%.1f"|format(total_hours) }} hours</h2>
+                <p class="text-muted">Amazing work by our volunteers!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>Recent Donations</h3>
+            </div>
+            <div class="card-body">
+                {% if donations %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>Donor</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for donation in donations[:20] %}
+                                <tr>
+                                    <td>${{ "%.2f"|format(donation.amount) }}</td>
+                                    <td>{{ donation.donor_name or 'Anonymous' }}</td>
+                                    <td>{{ donation.timestamp.strftime('%Y-%m-%d') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No donations yet. Be the first to contribute!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>Volunteer Summary</h3>
+            </div>
+            <div class="card-body">
+                {% if volunteer_summary %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Volunteer</th>
+                                    <th>Total Hours</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for name, data in volunteer_summary.items() %}
+                                <tr>
+                                    <td>{{ name }}</td>
+                                    <td>{{ "%.1f"|format(data.total_hours) }} hours</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No volunteer hours logged yet. Sign up to volunteer!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h3>All Volunteer Hours</h3>
+    </div>
+    <div class="card-body">
+        {% if volunteers %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Volunteer</th>
+                            <th>Hours</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for volunteer in volunteers[:50] %}
+                        <tr>
+                            <td>{{ volunteer.volunteer_name }}</td>
+                            <td>{{ "%.1f"|format(volunteer.hours) }}</td>
+                            <td>{{ volunteer.date_worked.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ volunteer.description or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No volunteer hours logged yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

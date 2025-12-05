@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Trail Information - Trail Maintenance Coalition{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Trail Information</h1>
+
+{% if trails %}
+    <div class="row">
+        {% for trail in trails %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">{{ trail.trail_name }}</h3>
+                    {% if trail.status %}
+                        <span class="badge 
+                            {% if trail.status == 'Open' %}bg-success
+                            {% elif trail.status == 'Closed' %}bg-danger
+                            {% else %}bg-warning text-dark{% endif %}">
+                            {{ trail.status }}
+                        </span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if trail.description %}
+                        <p class="card-text">{{ trail.description }}</p>
+                    {% endif %}
+                    
+                    <ul class="list-unstyled">
+                        {% if trail.difficulty %}
+                            <li><strong>Difficulty:</strong> {{ trail.difficulty }}</li>
+                        {% endif %}
+                        {% if trail.length %}
+                            <li><strong>Length:</strong> {{ trail.length }}</li>
+                        {% endif %}
+                        {% if trail.last_updated %}
+                            <li><strong>Last Updated:</strong> {{ trail.last_updated.strftime('%Y-%m-%d') }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <h4>No trail information available yet.</h4>
+        <p>Trail information will be added soon. Check back later!</p>
+    </div>
+{% endif %}
+
+<div class="mt-4">
+    <div class="card bg-light">
+        <div class="card-body">
+            <h4>Trail Status Legend</h4>
+            <ul class="list-unstyled">
+                <li><span class="badge bg-success">Open</span> - Trail is open and accessible</li>
+                <li><span class="badge bg-warning text-dark">Maintenance</span> - Trail is under maintenance</li>
+                <li><span class="badge bg-danger">Closed</span> - Trail is temporarily closed</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
